@@ -1,5 +1,15 @@
 {{- define "main" -}}
+{{ if .IsHome }}
+  {{ partial "auster-home.html" . }}
+{{ else if eq .Path "/projects" }}
+  <main class="auster-width auster-project-page" data-pagefind-body>
+    {{ range where (partial "hbx/sections.html" site.Home) "id" "projects" }}
+      {{ partial "functions/parse_block_v3" (dict "page" $ "block" .) }}
+    {{ end }}
+  </main>
+{{ else }}
 <div data-pagefind-body>
   {{ partial "landing_page.html" . }}
 </div>
+{{ end }}
 {{- end -}}

@@ -1,28 +1,16 @@
 main:
-  - name: Home
-    url: /
+  - name: Work
+    url: /projects/
     weight: 10
 
-  - name: Internship
-    url: /#internship
+  - name: About
+    url: /#about
     weight: 20
 
-  - name: Projects
-    url: /#projects
+  - name: Experience
+    url: /experience/
     weight: 30
 
-  - name: Leadership
-    url: /#campus
-    weight: 40
-
-  - name: Skills
-    url: /#skills
-    weight: 50
-
-  # 保留极其重要的简历下载快捷入口，供导师或HR一键下载
   - name: CV
     url: /uploads/zhan-dai-cv.pdf
-    weight: 60
-  - name: Awards
-    url: /#awards
-    weight: 55
+    weight: 40

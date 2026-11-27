@@ -6,18 +6,25 @@
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $content := $block.content }}
+{{ $projectPage := and (eq $page.Path "/projects") (eq $block.id "projects") }}
 {{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
 {{ $title := "" }}
 {{ with index $content "title" }}{{ $title = printf "%v" . | emojify | $page.RenderString }}{{ end }}
 {{ $text := "" }}
-{{ with index $content "text" }}{{ $text = printf "%v" . | emojify | $page.RenderString | safeHTML }}{{ end }}
+{{ with index $content "text" }}
+  {{ $text = printf "%v" . }}
+  {{ if $projectPage }}{{ $text = $text | replaceRE "<(/?)h3>" "<${1}h2>" }}{{ end }}
+  {{ $text = $text | emojify | $page.RenderString | safeHTML }}
+{{ end }}
 
 <div class="flex flex-col items-center max-w-prose mx-auto gap-3 justify-center px-6">
 
   {{ with $title }}
-  <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">
-    {{ . }}
-  </h2>
+    {{ if $projectPage }}
+      <h1>{{ . }}</h1>
+    {{ else }}
+      <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">{{ . }}</h2>
+    {{ end }}
   {{ end }}
 
   {{/* We use DIV rather than P to support `prose` class and multiple paragraphs */}}

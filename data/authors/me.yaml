@@ -28,6 +28,7 @@ links:
     label: Download CV
   - icon: brands/github
     url: https://github.com/austerzh0508-code/
+    label: GitHub
 
 interests:
   - Quantitative Investment & Multi-factor Models
@@ -48,21 +49,15 @@ education:
     start: 2024-08-30
     end: 2028-06-30
     summary: |
-      Academic Ranking: GPA 3.88/4.00, Top 15%. Core coursework includes Mathematical Analysis, Higher Algebra, Ordinary Differential Equations, Programming, and Deep Learning. Awarded the First-class Named Scholarship at the school level.
+      Academic Ranking: GPA 3.88/4.00, Top 15%. Core coursework includes Mathematical Analysis, Higher Algebra, Ordinary Differential Equations, Programming, and Deep Learning. Received a university-level First-Class Scholarship and a school-level First-Class Named Scholarship.
 
 experience:
-  - role: ETF Mathematics Team Intern
-    org: ByteDance
-    start: 2026-07-01
-    end: 2026-09-30
-    summary: |
-      Reviewed Olympiad problems and model-generated solutions for proof completeness and correct derivations. Standardized mathematical notation and annotation outputs, collaborated through Feishu, and applied multidimensional evaluation criteria to provide alignment feedback.
   - role: Quantitative Investment Intern
     org: Soochow Securities
     start: 2026-04-30
-    end: 2026-07-31
+    end: 2026-09-30
     summary: |
-      Addressing the limitations of traditional multi-factor portfolios, introduced the maximum entropy principle to construct a multi-factor stock selection portfolio model with improved generalization. Independently reviewed and optimized the original model framework, generating underlying logic documentation.
+      Developed a machine-learning multifactor strategy with rank smoothing, a stock-neighbor graph, and turnover controls. In a 109-month backtest at 10 bps one-way cost, net annualized compound return rose from 12.83% to 15.98% and average monthly two-way turnover fell from 150.1% to 46.7% relative to the original benchmark. Researched PLUS and PPV price-volume factors, improved the daily STR timing strategy to an after-cost information ratio of 2.12, and built a constrained Hong Kong index-enhancement optimizer that recorded a 2.19% annualized relative return after a 15 bp cost assumption.
   - role: Presidium Member
     org: Student Union, School of Mathematical Sciences, Fudan University
     start: 2026-05-01
@@ -84,7 +79,7 @@ experience:
 skills:
   - name: Programming & Mathematical Tools
     items:
-      - label: Python (Algorithm Implementation & Data Analysis)
+      - label: Python (NumPy, Pandas, scikit-learn, LightGBM, PyTorch)
         level: 5
       - label: VSCode + LaTeX Typesetting
         level: 5
@@ -92,6 +87,9 @@ skills:
         level: 5
       - label: MATLAB
         level: 4
+      - label: SQL
+      - label: Git
+      - label: Linux
   - name: Language Proficiency
     items:
       - label: TOEFL iBT (104)
@@ -126,6 +124,8 @@ awards:
     summary: Listed in the latest CV; award date not specified.
   - title: First-class Named Scholarship
     awarder: School of Mathematical Sciences, Fudan University
+  - title: University-level First-Class Scholarship
+    awarder: Fudan University
   - title: Outstanding Communist Youth League Member
     awarder: Fudan University
   - title: Outstanding Student Cadre

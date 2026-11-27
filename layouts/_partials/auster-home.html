@@ -1,0 +1,70 @@
+{{ $author := hugo.Data.authors.me }}
+{{ $sections := partial "hbx/sections.html" . }}
+{{ $intro := .Params.intro }}
+{{ $art := resources.Get "media/auster-personal-sketches.webp" | fingerprint }}
+{{ $workURL := (site.GetPage "/projects").RelPermalink }}
+{{ $experienceURL := (site.GetPage "/experience").RelPermalink }}
+{{ $portrait := (resources.Get "media/authors/me.png").Fill "440x500 Center webp q85" }}
+<main class="auster-home" id="main-content" data-pagefind-body>
+  <div class="auster-light" aria-hidden="true"></div>
+  <div class="auster-width">
+    <section class="auster-intro" aria-labelledby="auster-name">
+      <div data-arrive>
+        <h1 id="auster-name">Hi, I’m <em>{{ $author.name.alternate }}.</em></h1>
+        <p>{{ $intro.summary }}</p>
+        <div class="auster-intro-links">
+          <a class="auster-primary" href="{{ $workURL }}">Explore my work</a>
+          <a href="{{ $experienceURL }}">View my experience</a>
+        </div>
+      </div>
+      <img class="auster-sketches" src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}"
+        alt="Hand-drawn guitar, open math notebook, and pencil.">
+    </section>
+
+    <div data-pagefind-ignore>
+      {{ range where $sections "id" "projects" }}
+        {{ partial "functions/parse_block_v3" (dict "page" $ "block" .) }}
+      {{ end }}
+    </div>
+
+    <section class="auster-about auster-section" id="about" aria-labelledby="auster-about-title">
+      <div class="auster-about-copy" data-reveal>
+        <h2 id="auster-about-title">A bit about me</h2>
+        <p>{{ $intro.about }}</p>
+        <div class="auster-intro-links">
+          {{ range $author.links }}
+            {{ $url := .url }}
+            {{ if hasPrefix .url "/" }}{{ $url = relURL (strings.TrimPrefix "/" .url) }}{{ end }}
+            <a href="{{ $url }}">{{ .label }}</a>
+          {{ end }}
+        </div>
+        {{ range where $sections "block" "resume-biography-3" }}
+          <details class="auster-bio">
+            <summary>Academic background and research</summary>
+            <dl>
+              {{ range $author.education }}
+                <dt>{{ .institution }}</dt>
+                <dd>{{ .degree }} · {{ time.Format "Jan 2006" .start }} – {{ time.Format "Jan 2006" .end }}</dd>
+              {{ end }}
+            </dl>
+            {{ $.RenderString (dict "display" "block") .content.text }}
+          </details>
+        {{ end }}
+      </div>
+      <figure class="auster-portrait" data-reveal>
+        <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}"
+          alt="{{ $author.name.display }}" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <div class="auster-experience" id="experience">
+      {{ range $sections }}
+        {{ if in (slice "internship" "campus" "awards") .id }}
+          {{ partial "functions/parse_block_v3" (dict "page" $ "block" .) }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ $motion := resources.Get "js/auster-motion.js" | minify | fingerprint }}
+<script defer src="{{ $motion.RelPermalink }}" integrity="{{ $motion.Data.Integrity }}"></script>
