@@ -1,0 +1,5 @@
+- id: published_with
+  translation: '网站用 {hugoblox} 搭建。'
+
+- id: poweredby_button
+  translation: '搭建你的网站'

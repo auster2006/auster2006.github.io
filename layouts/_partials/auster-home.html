@@ -1,7 +1,10 @@
 {{ $author := hugo.Data.authors.me }}
 {{ $sections := partial "hbx/sections.html" . }}
 {{ $intro := .Params.intro }}
+{{ $zh := eq .Language.Lang "zh" }}
 {{ $art := resources.Get "media/auster-personal-sketches.webp" | fingerprint }}
+{{ $track := resources.Get "media/auster-track-study.webp" | fingerprint }}
+{{ $compass := resources.Get "media/auster-compass-study.webp" | fingerprint }}
 {{ $workURL := (site.GetPage "/projects").RelPermalink }}
 {{ $experienceURL := (site.GetPage "/experience").RelPermalink }}
 {{ $portrait := (resources.Get "media/authors/me.png").Fill "440x500 Center webp q85" }}
@@ -10,16 +13,59 @@
   <div class="auster-width">
     <section class="auster-intro" aria-labelledby="auster-name">
       <div data-arrive>
-        <h1 id="auster-name">Hi, I’m <em>{{ $author.name.alternate }}.</em></h1>
+        <h1 id="auster-name">{{ if $zh }}你好，我是<em>戴栈</em>{{ else }}Hi, I’m <em>{{ $author.name.alternate }}.</em>{{ end }}</h1>
         <p>{{ $intro.summary }}</p>
         <div class="auster-intro-links">
-          <a class="auster-primary" href="{{ $workURL }}">Explore my work</a>
-          <a href="{{ $experienceURL }}">View my experience</a>
+          <a class="auster-primary" href="{{ $workURL }}">{{ if $zh }}看看我的项目{{ else }}Explore my work{{ end }}</a>
+          <a href="{{ $experienceURL }}">{{ if $zh }}我的经历{{ else }}View my experience{{ end }}</a>
+          {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
         </div>
       </div>
       <img class="auster-sketches" src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}"
-        alt="Hand-drawn guitar, open math notebook, and pencil.">
+        alt="{{ if $zh }}手绘吉他、数学笔记本和铅笔{{ else }}Hand-drawn guitar, open math notebook, and pencil.{{ end }}">
     </section>
+
+    <section class="auster-about auster-section" id="about" aria-labelledby="auster-about-title">
+      <div class="auster-about-copy" data-reveal>
+        <h2 id="auster-about-title">{{ if $zh }}关于我{{ else }}A bit about me{{ end }}</h2>
+        <p>{{ $intro.about }}</p>
+        <div class="auster-intro-links">
+          {{ range $author.links }}
+            {{ $url := .url }}
+            {{ if hasPrefix .url "/" }}{{ $url = relURL (strings.TrimPrefix "/" .url) }}{{ end }}
+            <a href="{{ $url }}">{{ if and $zh (eq .label "E-mail Me") }}给我写邮件{{ else if and $zh (eq .label "Download CV") }}下载简历{{ else }}{{ .label }}{{ end }}</a>
+          {{ end }}
+        </div>
+        {{ range where $sections "block" "resume-biography-3" }}
+          <details class="auster-bio">
+            <summary>{{ if $zh }}课程和研究{{ else }}Academic background and research{{ end }}</summary>
+            {{ if not $zh }}
+            <dl>
+              {{ range $author.education }}
+                <dt>{{ .institution }}</dt>
+                <dd>{{ .degree }} · {{ time.Format "Jan 2006" .start }} – {{ time.Format "Jan 2006" .end }}</dd>
+              {{ end }}
+            </dl>
+            {{ end }}
+            {{ $.RenderString (dict "display" "block") .content.text }}
+          </details>
+        {{ end }}
+      </div>
+      <div class="auster-about-visual" data-reveal>
+        <figure class="auster-portrait">
+          <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}"
+            alt="{{ if $zh }}戴栈{{ else }}{{ $author.name.display }}{{ end }}" loading="lazy" decoding="async">
+        </figure>
+        <img class="auster-track-art" src="{{ $track.RelPermalink }}" width="{{ $track.Width }}" height="{{ $track.Height }}"
+          alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <div class="auster-experience" id="experience">
+      {{ range where $sections "id" "internship" }}
+        {{ partial "functions/parse_block_v3" (dict "page" $ "block" .) }}
+      {{ end }}
+    </div>
 
     <div data-pagefind-ignore>
       {{ range where $sections "id" "projects" }}
@@ -27,39 +73,9 @@
       {{ end }}
     </div>
 
-    <section class="auster-about auster-section" id="about" aria-labelledby="auster-about-title">
-      <div class="auster-about-copy" data-reveal>
-        <h2 id="auster-about-title">A bit about me</h2>
-        <p>{{ $intro.about }}</p>
-        <div class="auster-intro-links">
-          {{ range $author.links }}
-            {{ $url := .url }}
-            {{ if hasPrefix .url "/" }}{{ $url = relURL (strings.TrimPrefix "/" .url) }}{{ end }}
-            <a href="{{ $url }}">{{ .label }}</a>
-          {{ end }}
-        </div>
-        {{ range where $sections "block" "resume-biography-3" }}
-          <details class="auster-bio">
-            <summary>Academic background and research</summary>
-            <dl>
-              {{ range $author.education }}
-                <dt>{{ .institution }}</dt>
-                <dd>{{ .degree }} · {{ time.Format "Jan 2006" .start }} – {{ time.Format "Jan 2006" .end }}</dd>
-              {{ end }}
-            </dl>
-            {{ $.RenderString (dict "display" "block") .content.text }}
-          </details>
-        {{ end }}
-      </div>
-      <figure class="auster-portrait" data-reveal>
-        <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}"
-          alt="{{ $author.name.display }}" loading="lazy" decoding="async">
-      </figure>
-    </section>
-
-    <div class="auster-experience" id="experience">
+    <div class="auster-experience" style="{{ printf "--auster-compass-art: url(%q)" $compass.RelPermalink | safeCSS }}">
       {{ range $sections }}
-        {{ if in (slice "internship" "campus" "awards") .id }}
+        {{ if in (slice "campus" "awards") .id }}
           {{ partial "functions/parse_block_v3" (dict "page" $ "block" .) }}
         {{ end }}
       {{ end }}

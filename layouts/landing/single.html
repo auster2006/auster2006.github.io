@@ -1,5 +1,5 @@
 {{- define "main" -}}
-<div data-pagefind-body>
+<div{{ if eq .Path "/experience" }} class="auster-width auster-experience-page"{{ end }} data-pagefind-body>
   {{ partial "landing_page.html" . }}
 </div>
 {{- end -}}

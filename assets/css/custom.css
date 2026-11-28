@@ -8,8 +8,8 @@
   --auster-wash: #92af94;
   --auster-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --auster-text: system-ui, sans-serif;
-  --auster-width: 72rem;
-  --auster-gutter: clamp(1.25rem, 5vw, 3.75rem);
+  --auster-width: 88rem;
+  --auster-gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 
 :root.dark, html[data-wc-theme="dark"] {
@@ -21,7 +21,10 @@
   --auster-wash: #7da990;
 }
 
-html { scroll-padding-top: 6rem; }
+html {
+  --auster-scroll-offset: 6rem;
+  scroll-padding-top: var(--auster-scroll-offset);
+}
 
 body.page-wrapper {
   background: var(--auster-paper);
@@ -120,6 +123,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .auster-intro h1 em { display: block; color: var(--auster-accent); }
 
+html[lang="zh-Hans"] .auster-intro h1 {
+  font-size: clamp(2.65rem, 5.4vw, 5.3rem);
+  line-height: 1.14;
+  letter-spacing: -.02em;
+}
+
 .auster-intro p,
 .auster-about-copy > p {
   margin: 0;
@@ -164,12 +173,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .auster-sketches {
   display: block;
-  width: min(100%, 19rem);
+  width: min(100%, 22rem);
   height: auto;
   justify-self: center;
 }
 
-:is(:root.dark, html[data-wc-theme="dark"]) .auster-sketches { filter: brightness(0) invert(.88); }
+:is(:root.dark, html[data-wc-theme="dark"]) :is(.auster-sketches, .auster-track-art),
+:is(:root.dark, html[data-wc-theme="dark"]) .auster-home #awards::after { filter: brightness(0) invert(.88); }
 
 .auster-portrait { margin: 0; }
 .auster-portrait img { display: block; width: 100%; height: auto; }
@@ -202,6 +212,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 :is(.auster-home, .auster-project-page) .prose { width: 100%; max-width: none; color: var(--auster-muted); }
 :is(.auster-home, .auster-project-page) .prose :is(strong, h3) { color: var(--auster-ink); }
+
+.auster-experience-page .hbb-section > div:not(.home-section-bg) {
+  align-items: stretch;
+  max-width: none;
+  width: 100%;
+  padding-inline: 0;
+}
+
+.auster-experience-page .hbb-section .prose { max-width: none; width: 100%; }
 
 .academic-timeline { margin: 0; }
 
@@ -236,10 +255,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .auster-about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
+  align-items: center;
   gap: 1.75rem clamp(2rem, 6vw, 5rem);
 }
+
+.auster-about-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 8.5rem);
+  gap: .85rem;
+  align-items: end;
+}
+
+.auster-track-art { display: block; width: 100%; height: auto; margin-block-end: .65rem; }
 
 .auster-about-copy > p { max-width: 57ch; }
 .auster-bio { margin-top: 1rem; color: var(--auster-muted); }
@@ -250,6 +278,68 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .auster-bio dd { margin: 0 0 .65rem; }
 
 .auster-experience .hbb-section { padding-block: clamp(2rem, 5vw, 4rem); }
+
+@media screen {
+  .auster-home .auster-intro {
+    min-block-size: calc(100svh - var(--auster-scroll-offset));
+    align-content: center;
+  }
+
+  .auster-home :is(.auster-about, .hbb-section) {
+    min-block-size: clamp(0px, calc(78svh - var(--auster-scroll-offset)), 34rem);
+    align-content: center;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .auster-home .hbb-section { display: grid; }
+
+  .auster-home :is(#internship, #campus, #awards) {
+    position: relative;
+    border-top: 0;
+  }
+
+  .auster-home :is(#internship, #campus, #awards)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: clamp(4.5rem, 9vw, 7.25rem);
+    aspect-ratio: 116 / 24;
+    background-color: color-mix(in srgb, var(--auster-accent) 75%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 24'%3E%3Cpath d='M0 9C20 1 38 3 55 11c20 10 39 14 61 7-21 9-41 5-62-5C36 5 19 4 0 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .auster-home #awards::after {
+    content: "";
+    display: block;
+    width: min(100%, 15rem);
+    aspect-ratio: 4 / 3;
+    justify-self: center;
+    background: var(--auster-compass-art) center / contain no-repeat;
+  }
+}
+
+@media screen and (min-width: 56rem) {
+  .auster-home #awards {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 25%);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+@media screen and (max-width: 55.999rem) {
+  .auster-home #awards::after { width: min(100%, 8.5rem); justify-self: end; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has(.auster-home) { scroll-behavior: smooth; }
+}
+
+@media screen and (min-width: 43rem) {
+  .auster-about-visual { justify-self: center; }
+  .auster-experience-page :is(.prose p, .prose ul) { max-inline-size: 82ch; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .auster-light { transition: opacity .28s ease-out; }
@@ -293,6 +383,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .auster-intro h1 { font-size: clamp(3.3rem, 13vw, 5.2rem); }
   .auster-intro h1 em { display: inline; }
   .auster-sketches { width: min(100%, 13rem); }
+  .auster-about-visual { grid-template-columns: minmax(0, 11rem) minmax(0, 7.25rem); }
   .auster-portrait { max-width: 11rem; }
   .timeline-item { grid-template-columns: 1fr; gap: .32rem; }
 }
@@ -314,6 +405,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @media print {
   body.page-wrapper { background: white; color: black; }
-  .page-header, .page-footer, .auster-sketches, .auster-light { display: none; }
+  .page-header, .page-footer, .auster-sketches, .auster-track-art, .auster-light { display: none; }
   .timeline-item { break-inside: avoid; }
 }

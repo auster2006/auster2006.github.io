@@ -1,6 +1,6 @@
 ---
 title: ''
-summary: 'Zhan Dai (戴栈), Fudan mathematics undergraduate and UCLA exchange student. Research in optimization, neural networks, quantitative modeling, and power systems.'
+summary: 'Zhan Dai (戴栈), Fudan mathematics undergraduate and UCLA exchange student. Projects in mathematical modeling, quantitative research, and power systems.'
 date: 2026-05-30
 lastmod: 2026-11-26
 type: landing
@@ -20,13 +20,10 @@ sections:
 
         **Academic profile:** GPA **3.88/4.00**, **top 15%** at Fudan. I received a university-level First-Class Scholarship and a school-level First-Class Named Scholarship. I’m on an Applied Mathematics exchange at **UCLA (Sep–Dec 2026)**, with coursework in graduate Probability Theory, graduate Equations of Mathematical Physics, and Optimization.
 
-        My primary research ambition lies in **Neural Networks and Optimization Algorithms**, heavily grounded in Probability Theory. I am passionate about bridging theoretical mathematics with advanced computational models to solve critical bottlenecks in high-dimensional and complex systems. 
-
         **🔬 Research**
         *   **Market-Regime-Conditioned Alpha Mining with AlphaSAGE** (Oct 2026–present): Independent research on automated factor generation conditioned on market states.
         *   **Urban Power Grid Hosting Capacity with Distributed Energy Resources (DER)** (Sep 2026–present): Using a Galerkin–B-spline approximation for the nonlinear residual and reordering matrix operations to speed up time-series power-flow computation. Preparing documentation for one planned invention patent.
-        *   **Probabilistic Generative Models with Stochastic Processes and Flow Matching** (Apr 2026–present): Leading research on generation with variable numbers of particles, using continuous flows and discrete jumps.
-        *   **Large-Scale Spatiotemporal Transcriptomic Dynamics Based on Graph-Regularized Unbalanced Flow Matching**: Research focus: algorithm optimization, mathematical derivation, and modeling continuous cellular dynamics.
+        *   **Modeling cell dynamics with spatiotemporal transcriptomics** (Apr 2026–present): Leading work on flow-matching models that account for changes in both cell state and cell count.
 
         **💻 Technical Stack**
         *   **Python** (NumPy, Pandas, Matplotlib, scikit-learn, LightGBM, PyTorch), **SQL**, and **MATLAB** for scientific computing and modeling.
@@ -91,13 +88,6 @@ sections:
             </div>
           </div>
           <div class="timeline-item">
-            <div class="timeline-date">Research</div>
-            <div class="timeline-content">
-              <h3>Modeling spatiotemporal transcriptomic dynamics</h3>
-              <p>Exploring how to model continuous cellular dynamics with graph-regularized unbalanced flow matching. My work focuses on mathematical derivation and algorithm optimization.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
             <div class="timeline-date">Sep 2026 – Present</div>
             <div class="timeline-content">
               <h3>Urban Power Grid Hosting Capacity Assessment &amp; Optimization with DER</h3>
@@ -116,8 +106,8 @@ sections:
           <div class="timeline-item">
             <div class="timeline-date">Apr 2026 – Present</div>
             <div class="timeline-content">
-              <h3>Probabilistic Generative Models with Stochastic Processes and Flow Matching</h3>
-              <p>I lead a research project on generative models that can change both particle states and the number of particles in a sample.</p>
+              <h3>Modeling cell dynamics with spatiotemporal transcriptomics</h3>
+              <p>I lead a project that uses graph-regularized unbalanced flow matching to infer how cell states change over time from spatiotemporal transcriptomic data. My work focuses on the mathematical derivation and on making the model account for changes in cell count as well as cell state.</p>
               <details>
                 <summary>Research details</summary>
                 <ul>
@@ -188,7 +178,7 @@ sections:
                 <div class="timeline-date">May 2026 – Present</div>
                 <div class="timeline-content">
                   <h3>Student Union, School of Mathematical Sciences | Presidium Member</h3>
-                  <p>Serving on the Student Union presidium at Fudan University.</p>
+                  <p>I help coordinate Student Union activities and work with the teams that organize them.</p>
                 </div>
               </div>
               <div class="timeline-item">

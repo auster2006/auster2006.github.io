@@ -13,7 +13,7 @@ status:
   icon: "👨‍🎓"
 role: Undergraduate Student (Mathematics and Applied Mathematics)
 bio: |
-  I am an undergraduate student at the School of Mathematical Sciences, Fudan University, ranking in the top 15% of my major. My research interests focus on quantitative investment, mathematical modeling, neural networks, optimization, and power-system algorithms. I am dedicated to solving real-world problems in complex systems through data-driven approaches and algorithmic derivations.
+  I am an undergraduate student at the School of Mathematical Sciences, Fudan University, ranking in the top 15% of my major.
 
 affiliations:
   - name: Fudan University
@@ -33,7 +33,6 @@ links:
 interests:
   - Quantitative Investment & Multi-factor Models
   - Mathematical Modeling & Ordinary Differential Equations
-  - Deep Learning & Neural Network Algorithms
   - Power Systems & Distributed Energy Resources
   - Guitar, Singing, Sprinting & Latin Dance
 
@@ -62,7 +61,7 @@ experience:
     org: Student Union, School of Mathematical Sciences, Fudan University
     start: 2026-05-01
     summary: |
-      Coordinated Student Union activities and served as a core member of the 13th Siyuan Project.
+      I help coordinate Student Union activities and work with the teams that organize them.
   - role: Head of Liaison Department
     org: Student Union, School of Mathematical Sciences, Fudan University
     start: 2025-05-01

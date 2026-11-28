@@ -26,7 +26,7 @@ if (home && !reducedMotion.matches) {
       reveal(target, 5);
     }
   }, { threshold: 0.12 });
-  home.querySelectorAll("[data-reveal], .timeline-item, .hbb-section h2").forEach((element) => observer.observe(element));
+  home.querySelectorAll("[data-reveal], .hbb-section h2").forEach((element) => observer.observe(element));
 
   home.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || reducedMotion.matches) return;

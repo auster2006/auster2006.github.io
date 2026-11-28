@@ -2,21 +2,30 @@
 #   Create a section for each of your site's languages.
 #   Documentation: https://docs.hugoblox.com/reference/language/
 
-# Default language
 en:
   locale: en-us
-  # Uncomment for multi-lingual sites, and move English content into `en` sub-folder.
-  #contentDir: content/en
+  label: English
+  weight: 1
 
-# Uncomment the lines below to configure your website in a second language.
-#zh:
-#  locale: zh-Hans
-#  contentDir: content/zh
-#  title: Chinese website title...
-#  params:
-#    description: Site description in Chinese...
-#  menu:
-#    main:
-#      - name: 传
-#        url: '#about'
-#        weight: 1
+zh:
+  locale: zh-Hans
+  label: 中文
+  weight: 2
+  params:
+    hugoblox:
+      copyright:
+        notice: "© {year} {name}。本网站内容采用 {license} 许可。"
+  menus:
+    main:
+      - name: 项目
+        url: /zh/projects/
+        weight: 10
+      - name: 关于我
+        url: /zh/#about
+        weight: 20
+      - name: 经历
+        url: /zh/experience/
+        weight: 30
+      - name: 简历
+        url: ../uploads/zhan-dai-cv.pdf
+        weight: 40
