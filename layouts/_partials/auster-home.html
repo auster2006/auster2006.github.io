@@ -16,8 +16,8 @@
         <h1 id="auster-name">{{ if $zh }}你好，我是<em>戴栈</em>{{ else }}Hi, I’m <em>{{ $author.name.alternate }}.</em>{{ end }}</h1>
         <p>{{ $intro.summary }}</p>
         <div class="auster-intro-links">
-          <a class="auster-primary" href="{{ $workURL }}">{{ if $zh }}看看我的项目{{ else }}Explore my work{{ end }}</a>
-          <a href="{{ $experienceURL }}">{{ if $zh }}我的经历{{ else }}View my experience{{ end }}</a>
+          <a class="auster-primary" href="{{ $workURL }}">{{ if $zh }}项目经历{{ else }}Project Experience{{ end }}</a>
+          <a href="{{ $experienceURL }}">{{ if $zh }}我的经历{{ else }}Experience{{ end }}</a>
           {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
         </div>
       </div>

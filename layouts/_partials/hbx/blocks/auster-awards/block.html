@@ -1,0 +1,17 @@
+{{ $page := .wcPage }}
+<div class="flex flex-col items-center max-w-prose mx-auto gap-3 justify-center">
+  <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">{{ .wcBlock.content.title }}</h2>
+  <div class="w-full flex flex-col gap-6">
+    {{ range sort hugo.Data.authors.me.awards "date" "desc" }}
+      <div class="w-full p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+        <h3 class="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">{{ .title }}</h3>
+        <div class="block mb-3 text-sm font-normal leading-none text-gray-500 dark:text-gray-300">
+          {{ .awarder }}{{ with .date }} ∙ <time datetime="{{ . }}">{{ time.Format "January 2006" . }}</time>{{ end }}
+        </div>
+        {{ with .summary }}
+          <div class="mb-3 font-normal text-gray-500 dark:text-gray-400 prose">{{ . | $page.RenderString }}</div>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>

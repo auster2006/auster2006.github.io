@@ -17,7 +17,7 @@ zh:
         notice: "© {year} {name}。本网站内容采用 {license} 许可。"
   menus:
     main:
-      - name: 项目
+      - name: 项目经历
         url: /zh/projects/
         weight: 10
       - name: 关于我
